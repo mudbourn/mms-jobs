@@ -9,7 +9,7 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-// Scales a loot pool's rolls by the Luck of the player breaking the block or killing the mob.
+// Lucky Finds chance to double the rolls of a mob's loot.
 @Mixin(LootPool.class)
 public class LuckyDropsMixin {
 
@@ -21,6 +21,6 @@ public class LuckyDropsMixin {
         )
     )
     private int mmsJobs$luckyRolls(ContextIntProvider rolls, LootContext context, Operation<Integer> original) {
-        return LuckyDrops.rolls(original.call(rolls, context), context);
+        return LuckyDrops.mobRolls(original.call(rolls, context), context);
     }
 }

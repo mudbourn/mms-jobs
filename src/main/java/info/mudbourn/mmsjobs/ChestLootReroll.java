@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 // Explorer Lucky Finds rerolls for chest, vault and trial spawner loot: a pick may become a rarer entry of its pool, never adding items.
 public final class ChestLootReroll {
 
-    // Reroll chance at Lucky Finds rank 4 (rank III plus the Explorer class), before the Fairy doubling.
+    // Reroll chance at Lucky Finds rank 4 (rank III plus the Explorer class), before a Fairy's built-in rank.
     private static final float MAX_RATE = 0.325F;
 
     // The player a trial spawner is ejecting a reward for, set only during that ejection.
@@ -45,13 +45,9 @@ public final class ChestLootReroll {
         return rate(player);
     }
 
-    // The reroll chance from the player's Lucky Finds rank, doubled for a Fairy.
+    // The reroll chance from the player's Lucky Finds rank, a Fairy's built-in rank included.
     private static float rate(ServerPlayer player) {
-        int rank = PowerupRanks.rank(player, "explorer", "lucky_finds");
-        if (rank == 0) return 0.0F;
-
-        float rate = MAX_RATE * rank / 4.0F;
-        return FairyOrigin.is(player) ? rate * 2.0F : rate;
+        return MAX_RATE * LuckyDrops.rank(player) / 4.0F;
     }
 
     // Vanilla's weighted pick, then a chance to replace a non-empty pick with a lower-weight entry's items.

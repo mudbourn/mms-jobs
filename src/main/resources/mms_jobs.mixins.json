@@ -25,6 +25,7 @@
     "VillagerHaggleMixin",
     "ChestLootRerollMixin",
     "LuckyDropsMixin",
+    "LuckyOreDropsMixin",
     "TrialRewardRerollMixin",
     "TrialSpawnerDataAccessor",
     "BackstabMixin",
