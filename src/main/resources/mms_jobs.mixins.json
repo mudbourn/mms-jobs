@@ -39,7 +39,9 @@
     "GrindstoneExtractMixin",
     "OrbClassLockMixin",
     "RancherSaveMixin",
-    "CureVillagerMixin"
+    "CureVillagerMixin",
+    "SyncJobNullGuardMixin",
+    "JobDecodeCaptureMixin"
   ],
   "injectors": {
     "defaultRequire": 1
