@@ -41,7 +41,8 @@
     "RancherSaveMixin",
     "CureVillagerMixin",
     "SyncJobNullGuardMixin",
-    "JobDecodeCaptureMixin"
+    "JobDecodeCaptureMixin",
+    "ConditionListJoinMixin"
   ],
   "injectors": {
     "defaultRequire": 1
