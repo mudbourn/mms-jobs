@@ -1,0 +1,10 @@
+{
+  "job": "jobsplus:hunter",
+  "parent": "jobsplus:hunter/fire_arrows_i",
+  "icon": {
+    "id": "minecraft:fire_charge",
+    "count": 2
+  },
+  "price": 10,
+  "required_level": 50
+}
