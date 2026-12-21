@@ -1,14 +1,18 @@
 package info.mudbourn.mmsjobs;
 
+import com.daqem.jobsplus.player.JobsPlayer;
+import com.daqem.jobsplus.player.job.Job;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
-import com.daqem.jobsplus.player.JobsPlayer;
-import com.daqem.jobsplus.player.job.Job;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 public enum JobAdvancements {
     FIRST_JOB,
@@ -16,20 +20,69 @@ public enum JobAdvancements {
     LEVEL_15,
     LEVEL_30,
     RESPEC,
-    VEIN,
-    TIMBER,
-    HARVEST,
-    WRENCH,
-    BACKSTAB,
-    BARTER,
-    SILVER_TONGUE,
-    TRAVEL,
-    EXTRACTION;
+    VEIN("miner"),
+    TIMBER("lumberjack"),
+    HARVEST("farmer"),
+    WRENCH("smith"),
+    BACKSTAB("rogue"),
+    BARTER("merchant"),
+    SILVER_TONGUE("explorer"),
+    TRAVEL("explorer"),
+    EXTRACTION("alchemist");
+
+    public static final Identifier ROOT = Identifier.fromNamespaceAndPath(
+        "mms_gameplay",
+        "jobs/root"
+    );
+
+    private static final Map<Identifier, String> JOBS = new HashMap<>();
+
+    static {
+        for (JobAdvancements advancement : values()) {
+            if (advancement.job.isEmpty()) continue;
+
+            JOBS.put(
+                advancement.id,
+                advancement.job
+            );
+        }
+    }
 
     private final Identifier id = Identifier.fromNamespaceAndPath(
         "mms_gameplay",
         "jobs/" + name().toLowerCase(Locale.ROOT)
     );
+
+    private final String job;
+
+    JobAdvancements() {
+        this("");
+    }
+
+    JobAdvancements(String job) {
+        this.job = job;
+    }
+
+    public static Set<String> held(ServerPlayer player) {
+        if (!(player instanceof JobsPlayer jobsPlayer)) return Set.of();
+
+        Set<String> held = new HashSet<>();
+
+        for (Job job : jobsPlayer.jobsplus$getJobs()) {
+            held.add(job.getJobInstance().getIdentifier().getPath());
+        }
+
+        return held;
+    }
+
+    public static boolean shows(
+        Set<String> held,
+        Identifier advancement
+    ) {
+        String job = JOBS.get(advancement);
+
+        return job == null || held.contains(job);
+    }
 
     public void grant(ServerPlayer player) {
         AdvancementHolder advancement = player.level().getServer().getAdvancements().get(this.id);
@@ -46,16 +99,8 @@ public enum JobAdvancements {
         }
     }
 
-    public void grantHolder(
-        ServerPlayer player,
-        String job
-    ) {
-        Identifier jobId = Identifier.fromNamespaceAndPath(
-            "jobsplus",
-            job
-        );
-
-        if (player instanceof JobsPlayer jobsPlayer && jobsPlayer.jobsplus$getJob(jobId) != null) grant(player);
+    public void grantHolder(ServerPlayer player) {
+        if (held(player).contains(this.job)) grant(player);
     }
 
     public static void register() {

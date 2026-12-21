@@ -42,7 +42,8 @@
     "CureVillagerMixin",
     "SyncJobNullGuardMixin",
     "JobDecodeCaptureMixin",
-    "ConditionListJoinMixin"
+    "ConditionListJoinMixin",
+    "PlayerAdvancementsJobsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

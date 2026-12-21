@@ -58,10 +58,7 @@ public final class ExplorerPerks {
             JobXpSource.BARTER
         );
 
-        JobAdvancements.BARTER.grantHolder(
-            player,
-            "merchant"
-        );
+        JobAdvancements.BARTER.grantHolder(player);
 
         float chance = switch (PowerupRanks.rank(player, "explorer", "silver_tongue")) {
             case 4 -> 0.60f;

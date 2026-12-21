@@ -51,10 +51,7 @@ public final class ExplorerTravel {
                 JobXpSource.TRAVEL
             );
 
-            JobAdvancements.TRAVEL.grantHolder(
-                player,
-                "explorer"
-            );
+            JobAdvancements.TRAVEL.grantHolder(player);
         }
         TRIPS.put(player.getUUID(), new Trip(now, distance));
     }
