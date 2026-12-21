@@ -60,7 +60,6 @@ public final class JobRespec {
         }
     }
 
-    // Hooks loading, saving and the once-a-second credit check.
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTED.register(JobRespec::load);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -72,7 +71,6 @@ public final class JobRespec {
         });
     }
 
-    // Tells the player what a respec would give them and how to confirm.
     public static void preview(ServerPlayer player) {
         if (!(player instanceof JobsPlayer jobsPlayer)) return;
 
@@ -88,7 +86,6 @@ public final class JobRespec {
         )).withStyle(ChatFormatting.YELLOW));
     }
 
-    // Wipes the player's jobs and class, refunds 65% of coins and stores 65% of XP for their new jobs.
     public static void respec(ServerPlayer player) {
         if (!(player instanceof JobsPlayer jobsPlayer)) return;
 
@@ -108,6 +105,9 @@ public final class JobRespec {
         }
 
         resetClass(player);
+
+        JobAdvancements.RESPEC.grant(player);
+
         player.sendSystemMessage(Component.literal(String.format(
             "Your jobs are cleared. You have %.0f coins. Join up to %d new job(s) to split %.0f job XP between them.",
             totals.coinPool(),
@@ -143,7 +143,6 @@ public final class JobRespec {
         return total;
     }
 
-    // Sets a job's level and XP from a pooled XP amount without firing level-up rewards.
     static void grantExperience(Job job, double amount) {
         double remaining = totalExperience(job) + amount;
         int maxLevel = JobsPlusConfig.maxLevel.get();

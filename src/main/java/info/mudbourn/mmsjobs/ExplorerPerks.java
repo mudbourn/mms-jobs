@@ -13,18 +13,15 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
 
-// Explorer loot XP, the Silver Tongue villager and piglin discounts, and Merchant barter XP.
 public final class ExplorerPerks {
     private static final Map<Piglin, UUID> BARTERERS = new WeakHashMap<>();
 
     private ExplorerPerks() {}
 
-    // Pays Explorer XP the first time a player rolls a container's or brushed block's loot.
     public static void lootGenerated(ServerPlayer player) {
         JobXpGrants.grant(player, "explorer", JobXpGrants.HARD, JobXpSource.FIND_LOOT);
     }
 
-    // Takes a share off each trade's base cost for an Explorer with Silver Tongue.
     public static void haggle(Player player, MerchantOffers offers) {
         float rate = switch (PowerupRanks.rank(player, "explorer", "silver_tongue")) {
             case 4 -> 0.20f;
@@ -35,18 +32,18 @@ public final class ExplorerPerks {
         };
         if (rate == 0.0f) return;
 
+        if (player instanceof ServerPlayer serverPlayer) JobAdvancements.SILVER_TONGUE.grant(serverPlayer);
+
         for (MerchantOffer offer : offers) {
             int base = offer.getBaseCostA().getCount();
             offer.addToSpecialPriceDiff(-Math.max(1, (int) Math.ceil(base * rate)));
         }
     }
 
-    // Remembers who threw the gold a piglin picked up.
     public static void goldPickedUp(Piglin piglin, Entity thrower) {
         if (thrower instanceof ServerPlayer player) BARTERERS.put(piglin, player.getUUID());
     }
 
-    // Pays a Merchant for a barter and rolls a chance to double it for an Explorer.
     public static void barter(Piglin piglin, List<ItemStack> items) {
         UUID payer = BARTERERS.remove(piglin);
         if (payer == null || piglin.level().getServer() == null) return;
@@ -54,7 +51,17 @@ public final class ExplorerPerks {
         ServerPlayer player = piglin.level().getServer().getPlayerList().getPlayer(payer);
         if (player == null) return;
 
-        JobXpGrants.grant(player, "merchant", JobXpGrants.EASY, JobXpSource.BARTER);
+        JobXpGrants.grant(
+            player,
+            "merchant",
+            JobXpGrants.EASY,
+            JobXpSource.BARTER
+        );
+
+        JobAdvancements.BARTER.grantHolder(
+            player,
+            "merchant"
+        );
 
         float chance = switch (PowerupRanks.rank(player, "explorer", "silver_tongue")) {
             case 4 -> 0.60f;

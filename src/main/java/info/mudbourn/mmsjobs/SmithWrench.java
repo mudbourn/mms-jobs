@@ -13,7 +13,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.item.ItemStack;
 
-// Smith job armor stand work: a sneaking empty-handed Smith repairs the stand's gear with their experience, or toggles its arms.
 public final class SmithWrench {
     private static final Identifier SMITH = Identifier.fromNamespaceAndPath("jobsplus", "smith");
     private static final int REPAIR_LEVEL = 25;
@@ -33,6 +32,8 @@ public final class SmithWrench {
             if (smith == null) return InteractionResult.PASS;
 
             if (smith.getLevel() >= REPAIR_LEVEL && repair(serverPlayer, stand, smith.getLevel())) {
+                JobAdvancements.WRENCH.grant(serverPlayer);
+
                 level.playSound(null, stand.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.6F, 1.2F);
                 return InteractionResult.SUCCESS_SERVER;
             }
@@ -42,7 +43,6 @@ public final class SmithWrench {
         });
     }
 
-    // Repairs every damaged item on the stand, two durability per experience point, or three for a master Smith.
     private static boolean repair(ServerPlayer player, ArmorStand stand, int jobLevel) {
         int perPoint = jobLevel >= MASTER_LEVEL ? 3 : 2;
         boolean repaired = false;

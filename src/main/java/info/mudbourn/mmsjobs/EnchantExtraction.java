@@ -18,7 +18,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-// Cleric Enchant Extraction: grinding an enchanted tool spends a book from the inventory to keep its enchantments.
 public final class EnchantExtraction {
 
     private EnchantExtraction() {}
@@ -47,7 +46,13 @@ public final class EnchantExtraction {
                     stored.set(entry.getKey(), entry.getIntValue());
                 }
             });
-            serverPlayer.getInventory().placeItemBackInInventory(book, Prediction.SERVER_ONLY);
+
+            serverPlayer.getInventory().placeItemBackInInventory(
+                book,
+                Prediction.SERVER_ONLY
+            );
+
+            JobAdvancements.EXTRACTION.grant(serverPlayer);
         }
     }
 

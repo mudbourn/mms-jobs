@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-// Timber for Lumberjack-class players: extra planks when crafting them and extra saplings from felled trees.
 public final class TimberYield {
     private static final Map<UUID, BlockPos> PENDING_TREES = new ConcurrentHashMap<>();
 
@@ -39,11 +38,21 @@ public final class TimberYield {
             if (!pos.equals(PENDING_TREES.remove(serverPlayer.getUUID()))) return;
 
             Item sapling = saplingFor(BuiltInRegistries.BLOCK.getKey(state.getBlock()));
-            if (sapling != Items.AIR) Block.popResource(level, pos, new ItemStack(sapling, rank(serverPlayer)));
+            if (sapling == Items.AIR) return;
+
+            Block.popResource(
+                level,
+                pos,
+                new ItemStack(
+                    sapling,
+                    rank(serverPlayer)
+                )
+            );
+
+            JobAdvancements.TIMBER.grant(serverPlayer);
         });
     }
 
-    // Adds bonus planks to a crafting result the player just took.
     public static void craftedPlanks(Player player, ItemStack result, int amount) {
         if (!(player instanceof ServerPlayer serverPlayer) || !result.is(ItemTags.PLANKS)) return;
 

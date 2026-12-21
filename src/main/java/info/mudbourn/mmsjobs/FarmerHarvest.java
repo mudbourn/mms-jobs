@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 import java.util.List;
 
-// Farmer job right-click harvest: mature crops drop and replant, a held hoe widens the area by job level.
 public final class FarmerHarvest {
     private static final TagKey<Block> BLACKLIST =
         TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("mms_jobs", "harvest_blacklist"));
@@ -75,6 +74,8 @@ public final class FarmerHarvest {
             }
             if (harvested == 0) return InteractionResult.FAIL;
 
+            JobAdvancements.HARVEST.grant(serverPlayer);
+
             serverLevel.playSound(
                 null,
                 pos,
@@ -87,7 +88,6 @@ public final class FarmerHarvest {
         });
     }
 
-    // Extra crop positions a hoe reaches at a Farmer level: none, a plus, a 3x3 square or a radius-2 diamond.
     private static List<BlockPos> area(BlockPos center, int jobLevel) {
         int radius = jobLevel >= DIAMOND_LEVEL ? 2 : jobLevel >= PLUS_LEVEL ? 1 : 0;
         boolean square = jobLevel >= SQUARE_LEVEL && jobLevel < DIAMOND_LEVEL;
@@ -121,7 +121,6 @@ public final class FarmerHarvest {
         return state.setValue(CocoaBlock.AGE, 0);
     }
 
-    // Harvests one mature crop: drops minus one replant item, resets its age, and reports it to Arc.
     private static boolean harvestCrop(
         ServerLevel level,
         ServerPlayer player,
@@ -156,7 +155,6 @@ public final class FarmerHarvest {
         return true;
     }
 
-    // Breaks a sugar cane or cactus column above its bottom block, unless the player is placing more on top.
     private static InteractionResult harvestTall(
         ServerLevel level,
         ServerPlayer player,

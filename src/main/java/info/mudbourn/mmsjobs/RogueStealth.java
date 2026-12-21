@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-// Rogue Backstab and Shadow Cloak.
 public final class RogueStealth {
     private static final int CLOAK_TICKS = 15;
     private static final double BEHIND_DOT = -0.3;
@@ -33,7 +32,6 @@ public final class RogueStealth {
         });
     }
 
-    // Raises melee damage from a Rogue who strikes a target from behind or unnoticed.
     public static float backstab(LivingEntity target, DamageSource source, float amount) {
         if (!(source.getEntity() instanceof ServerPlayer attacker) || source.getDirectEntity() != attacker) return amount;
         if (attacker == target) return amount;
@@ -48,7 +46,15 @@ public final class RogueStealth {
         };
         if (bonus == 0.0f || !unaware(target, attacker)) return amount;
 
-        JobXpGrants.grant(attacker, "rogue", JobXpGrants.HARD, JobXpSource.BACKSTAB);
+        JobXpGrants.grant(
+            attacker,
+            "rogue",
+            JobXpGrants.HARD,
+            JobXpSource.BACKSTAB
+        );
+
+        JobAdvancements.BACKSTAB.grant(attacker);
+
         return amount * (1.0f + bonus);
     }
 
@@ -60,7 +66,6 @@ public final class RogueStealth {
         return facing.dot(toAttacker) < BEHIND_DOT;
     }
 
-    // Starts the sneak timer over after the Rogue attacks.
     private static void reveal(ServerPlayer player) {
         SNEAK_TICKS.remove(player.getUUID());
         uncloak(player);

@@ -7,12 +7,10 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-// Explorer XP for distance covered by elytra or on a mount.
 public final class ExplorerTravel {
     private static final double BLOCKS_PER_GRANT = 200;
     private static final double MAX_STEP = 200;
 
-    // Last checked position and distance travelled since the last grant
     private record Trip(Vec3 last, double distance) {}
 
     private static final Map<UUID, Trip> TRIPS = new ConcurrentHashMap<>();
@@ -45,7 +43,18 @@ public final class ExplorerTravel {
         double distance = (trip == null ? 0 : trip.distance()) + step;
         if (distance >= BLOCKS_PER_GRANT) {
             distance -= BLOCKS_PER_GRANT;
-            JobXpGrants.grant(player, "explorer", JobXpGrants.EASY, JobXpSource.TRAVEL);
+
+            JobXpGrants.grant(
+                player,
+                "explorer",
+                JobXpGrants.EASY,
+                JobXpSource.TRAVEL
+            );
+
+            JobAdvancements.TRAVEL.grantHolder(
+                player,
+                "explorer"
+            );
         }
         TRIPS.put(player.getUUID(), new Trip(now, distance));
     }

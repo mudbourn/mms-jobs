@@ -21,6 +21,7 @@ public class MmsJobs implements ModInitializer {
             PowerupAttributes.register();
             TamedAura.register();
             CookingSpeed.register();
+            JobAdvancements.register();
             JobRespec.register();
             RogueStealth.register();
             RancherMerge.register();

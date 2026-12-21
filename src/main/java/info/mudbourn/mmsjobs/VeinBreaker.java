@@ -27,7 +27,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-// Lumberjack and Miner job tree felling and vein mining, plus both jobs' passive bonus drops.
 public final class VeinBreaker {
     private static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
     private static final int MAX_LOGS = 96;
@@ -84,7 +83,6 @@ public final class VeinBreaker {
         return null;
     }
 
-    // Rolls a job-level-based chance at an extra copy of a log's or ore's drops.
     private static void bonusDrops(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
         ItemStack tool = player.getMainHandItem();
         Ability ability = abilityFor(state, tool);
@@ -106,7 +104,6 @@ public final class VeinBreaker {
         return jobsPlayer.jobsplus$getJob(Identifier.fromNamespaceAndPath("jobsplus", job));
     }
 
-    // Queues the rest of a tree or ore vein after a job holder breaks one block of it, unless sneaking.
     private static void start(ServerLevel level, ServerPlayer player, BlockPos origin, BlockState state) {
         if (player.isShiftKeyDown() || RUNS.containsKey(player.getUUID())) return;
 
@@ -126,10 +123,18 @@ public final class VeinBreaker {
         found.sort((a, b) -> Double.compare(a.distSqr(origin), b.distSqr(origin)));
         int rank = PowerupRanks.rank(player, ability.job(), ability.powerup());
         if (rank == 0 && hasClass) rank = 1;
-        RUNS.put(player.getUUID(), new Run(new ArrayDeque<>(found), tool, rank));
+        RUNS.put(
+            player.getUUID(),
+            new Run(
+                new ArrayDeque<>(found),
+                tool,
+                rank
+            )
+        );
+
+        (logs ? JobAdvancements.TIMBER : JobAdvancements.VEIN).grant(player);
     }
 
-    // Whether a log belongs to a natural tree, judged by non-persistent leaves around its logs.
     static boolean isNaturalTree(ServerLevel level, BlockPos origin, BlockState state) {
         if (!state.is(BlockTags.LOGS)) return false;
         List<BlockPos> logs = connected(level, origin, state, true, MAX_LOGS);
@@ -177,7 +182,6 @@ public final class VeinBreaker {
         return false;
     }
 
-    // Breaks the next queued block once its delay has passed, sparing durability by rank.
     private static void step(ServerPlayer player, Run run) {
         if (run.wait-- > 0) return;
         run.wait = switch (run.rank) {
