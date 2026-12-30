@@ -1,7 +1,9 @@
 package info.mudbourn.mmsjobs;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -9,12 +11,10 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
-/**
- * Job powerups that work as transient attribute modifiers, refreshed every tick.
- */
 public final class PowerupAttributes {
 
     private record Bonus(
@@ -32,7 +32,7 @@ public final class PowerupAttributes {
         }
     }
 
-    private static final List<Bonus> BONUSES = List.of(
+    private static final List<Bonus> STANDARD = List.of(
         new Bonus(
             "explorer",
             "sprint_efficiency",
@@ -75,9 +75,23 @@ public final class PowerupAttributes {
         )
     );
 
+    private static final List<String> SPELL_SCHOOLS = List.of(
+        "arcane",
+        "fire",
+        "frost",
+        "healing",
+        "water",
+        "earth",
+        "air"
+    );
+
+    private static final List<Bonus> BONUSES = new ArrayList<>(STANDARD);
+
     private PowerupAttributes() {}
 
     public static void register() {
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> addSpellBonuses());
+
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 for (Bonus bonus : BONUSES) {
@@ -85,6 +99,40 @@ public final class PowerupAttributes {
                 }
             }
         });
+    }
+
+    private static void addSpellBonuses() {
+        if (BONUSES.size() > STANDARD.size()) return;
+
+        for (String school : SPELL_SCHOOLS) {
+            addSpellBonus(
+                "spell_power",
+                school
+            );
+        }
+
+        addSpellBonus(
+            "spell_haste",
+            "haste"
+        );
+    }
+
+    private static void addSpellBonus(String powerup, String attribute) {
+        BuiltInRegistries.ATTRIBUTE
+            .get(Identifier.fromNamespaceAndPath(
+                "spell_power",
+                attribute
+            ))
+            .ifPresent(found -> BONUSES.add(new Bonus(
+                "mage",
+                powerup,
+                found,
+                AttributeModifier.Operation.ADD_MULTIPLIED_BASE,
+                0.05,
+                0.10,
+                0.15,
+                player -> true
+            )));
     }
 
     private static void apply(ServerPlayer player, Bonus bonus) {

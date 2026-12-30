@@ -1,0 +1,8 @@
+{
+  "name": "Mage",
+  "price": 10,
+  "color": "#7B4FD0",
+  "icon": {
+    "id": "minecraft:enchanted_book"
+  }
+}

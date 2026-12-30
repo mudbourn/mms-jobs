@@ -1,0 +1,10 @@
+{
+  "job": "jobsplus:mage",
+  "parent": "jobsplus:mage/spell_haste_i",
+  "icon": {
+    "id": "minecraft:glowstone_dust",
+    "count": 2
+  },
+  "price": 10,
+  "required_level": 50
+}

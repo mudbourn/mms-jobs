@@ -3,6 +3,6 @@
   "price": 10,
   "color": "#4B0082",
   "icon": {
-    "id": "minecraft:leather_helmet"
+    "id": "basicweapons:iron_dagger"
   }
 }

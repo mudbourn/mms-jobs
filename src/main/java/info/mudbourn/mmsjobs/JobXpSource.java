@@ -25,6 +25,9 @@ public final class JobXpSource extends AbstractAction {
     public static final IActionType<JobXpSource> LONG_SHOT = register("on_long_shot");
     public static final IActionType<JobXpSource> PET_KILL = register("on_pet_kill");
     public static final IActionType<JobXpSource> SLAY_BOSS = register("on_slay_boss");
+    public static final IActionType<JobXpSource> SPELL_HIT = register("on_spell_hit");
+    public static final IActionType<JobXpSource> SPELL_KILL = register("on_spell_kill");
+    public static final IActionType<JobXpSource> HEAL_ALLY = register("on_heal_ally");
 
     private final IActionType<JobXpSource> type;
 

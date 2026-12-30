@@ -13,6 +13,7 @@
     "ShearingYieldMixin",
     "StockJobsFilterMixin",
     "ShieldBlockingMixin",
+    "SpellHealMixin",
     "FarmersDelightPotResultMixin",
     "FarmersDelightPotServeMixin",
     "FarmersDelightSkilletMixin",

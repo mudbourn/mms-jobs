@@ -22,7 +22,8 @@ public final class ClassSynergy {
         "miner",
         "rogue",
         "smith",
-        "warrior"
+        "warrior",
+        "mage"
     );
 
     private ClassSynergy() {}

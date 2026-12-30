@@ -16,20 +16,39 @@ import net.minecraft.server.level.ServerPlayer;
 // Pays Jobs+ XP for events that Arc does not report, through the same gate as Arc grants.
 public final class JobXpGrants {
 
-    // Cooldown category of a semi-passive grant
     public static final Identifier EASY = Identifier.fromNamespaceAndPath("arc", "on_interact_entity");
 
-    // Cooldown category of an active grant
     public static final Identifier HARD = Identifier.fromNamespaceAndPath("arc", "on_hurt_player");
 
     private JobXpGrants() {}
 
-    // Grants the XP range that a job's data gives a source to a holder of that job, unless on cooldown.
     public static void grant(ServerPlayer player, String job, Identifier category, IActionType<?> source) {
-        grant(player, job, category, source, false);
+        grant(
+            player,
+            job,
+            category,
+            source,
+            false
+        );
     }
 
-    // As above, with the PvP-denied flag the cooldown mixin reads for player-on-player combat.
+    public static void grantScaled(
+        ServerPlayer player,
+        String job,
+        Identifier category,
+        IActionType<?> source,
+        double scale
+    ) {
+        pay(
+            player,
+            job,
+            category,
+            source,
+            false,
+            scale
+        );
+    }
+
     public static void grant(
         ServerPlayer player,
         String job,
@@ -37,8 +56,35 @@ public final class JobXpGrants {
         IActionType<?> source,
         boolean pvpDenied
     ) {
-        Job held = held(player, job);
-        double xp = roll(player, held, source);
+        pay(
+            player,
+            job,
+            category,
+            source,
+            pvpDenied,
+            1.0
+        );
+    }
+
+    private static void pay(
+        ServerPlayer player,
+        String job,
+        Identifier category,
+        IActionType<?> source,
+        boolean pvpDenied,
+        double scale
+    ) {
+        Job held = held(
+            player,
+            job
+        );
+
+        double xp = scale * roll(
+            player,
+            held,
+            source
+        );
+
         if (xp <= 0) return;
 
         JobsPlusActionCooldown.beginAction(category);

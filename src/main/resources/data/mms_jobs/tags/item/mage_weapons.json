@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#mms_gameplay:combat_gear/magic_weapons",
+      "required": false
+    },
+    {
+      "id": "#mms_gameplay:combat_gear/holy_weapons",
+      "required": false
+    },
+    {
+      "id": "#mms_gameplay:combat_gear/instruments",
+      "required": false
+    },
+    {
+      "id": "#mms_weapons:tome_casters",
+      "required": false
+    }
+  ]
+}

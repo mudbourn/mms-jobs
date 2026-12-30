@@ -1,0 +1,10 @@
+{
+  "job": "jobsplus:mage",
+  "parent": "jobsplus:mage/focus_durability_ii",
+  "icon": {
+    "id": "minecraft:blaze_rod",
+    "count": 3
+  },
+  "price": 16,
+  "required_level": 90
+}

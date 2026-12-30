@@ -28,6 +28,11 @@ dependencies {
         "libs/26.3/yamlconfig-fabric-${project.yamlconfig_version}.jar"
     )
 
+    compileOnly files(
+        "libs/26.3/spell_engine-fabric-${project.spell_engine_version}.jar",
+        "libs/26.3/spell_power-fabric-${project.spell_power_version}.jar"
+    )
+
     // Origins Legacy, Calio Legacy and the Cardinal Components modules.
     compileOnly files(
         "libs/26.3/Origins-Legacy-${project.origins_version}.jar",

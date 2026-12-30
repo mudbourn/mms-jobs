@@ -1,0 +1,8 @@
+{
+  "job": "jobsplus:mage",
+  "icon": {
+    "id": "minecraft:blaze_rod"
+  },
+  "price": 5,
+  "required_level": 15
+}

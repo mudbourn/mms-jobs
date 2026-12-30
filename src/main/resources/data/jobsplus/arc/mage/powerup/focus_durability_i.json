@@ -1,0 +1,32 @@
+{
+  "holder": {
+    "type": "jobsplus:powerup",
+    "id": "jobsplus:mage/focus_durability_i"
+  },
+  "type": "arc:on_hurt_item",
+  "rewards": [
+    {
+      "type": "arc:cancel_action",
+      "chance": 15
+    }
+  ],
+  "conditions": [
+    {
+      "type": "arc:items",
+      "items": [
+        "#mms_jobs:mage_weapons"
+      ]
+    },
+    {
+      "type": "jobsplus:powerup_not_active",
+      "powerup": "jobsplus:mage/focus_durability_ii"
+    },
+    {
+      "type": "arc:scoreboard",
+      "objective": "mms_jobs_class",
+      "min": 13,
+      "max": 13,
+      "inverted": true
+    }
+  ]
+}

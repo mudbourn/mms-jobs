@@ -1,0 +1,10 @@
+{
+  "job": "jobsplus:mage",
+  "parent": "jobsplus:mage/spell_power_ii",
+  "icon": {
+    "id": "minecraft:amethyst_shard",
+    "count": 3
+  },
+  "price": 16,
+  "required_level": 90
+}

@@ -6,9 +6,6 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Applies mixins only when Jobs+ is loaded, and Farmer's Delight, Brewin' and Chewin', Useless Reptile and Origins hooks only when those are too.
- */
 public class JobsMixinGate implements IMixinConfigPlugin {
 
     private final boolean present = FabricLoader.getInstance().isModLoaded("jobsplus");
@@ -16,6 +13,7 @@ public class JobsMixinGate implements IMixinConfigPlugin {
     private final boolean brewinAndChewin = FabricLoader.getInstance().isModLoaded("brewinandchewin");
     private final boolean uselessReptile = FabricLoader.getInstance().isModLoaded("uselessreptile");
     private final boolean origins = FabricLoader.getInstance().isModLoaded("origins-legacy");
+    private final boolean spellEngine = FabricLoader.getInstance().isModLoaded("spell_engine");
 
     @Override public void onLoad(String mixinPackage) {}
     @Override public String getRefMapperConfig() { return null; }
@@ -26,6 +24,7 @@ public class JobsMixinGate implements IMixinConfigPlugin {
         if (mixinClassName.contains("BrewinChewin")) return brewinAndChewin;
         if (mixinClassName.contains("Dragon")) return uselessReptile;
         if (mixinClassName.contains("Orb")) return origins;
+        if (mixinClassName.contains("SpellHeal")) return spellEngine;
         return true;
     }
     @Override public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}

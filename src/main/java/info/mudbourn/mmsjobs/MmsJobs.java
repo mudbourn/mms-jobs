@@ -27,6 +27,7 @@ public class MmsJobs implements ModInitializer {
             RancherMerge.register();
             JobXpSource.register();
             CombatBonuses.register();
+            MageMagic.register();
             ExplorerTravel.register();
             PetBond.register();
             JobTags.register();
